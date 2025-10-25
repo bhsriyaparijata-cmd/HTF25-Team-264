@@ -91,23 +91,23 @@ const Index = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background">
-      {/* Hero Header */}
-      <div className="bg-gradient-to-br from-primary via-primary to-accent py-8 px-4 sm:py-12 shadow-lg">
-        <div className="max-w-4xl mx-auto text-center space-y-4">
-          <div className="flex items-center justify-center gap-3 mb-2">
-            <ChefHat className="h-10 w-10 sm:h-12 sm:w-12 text-primary-foreground" />
-            <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold text-primary-foreground">
-              Instant Recipe Generator
+    <div className="min-h-screen bg-background pb-24">
+      {/* Hero Header - Compact on mobile */}
+      <div className="sticky top-0 z-10 bg-gradient-to-br from-primary via-primary to-accent py-4 px-4 sm:py-8 shadow-lg">
+        <div className="max-w-4xl mx-auto text-center space-y-2">
+          <div className="flex items-center justify-center gap-2 sm:gap-3">
+            <ChefHat className="h-8 w-8 sm:h-10 sm:w-10 text-primary-foreground" />
+            <h1 className="text-2xl sm:text-4xl md:text-5xl font-bold text-primary-foreground">
+              Recipe Generator
             </h1>
           </div>
-          <p className="text-lg sm:text-xl text-primary-foreground/90 max-w-2xl mx-auto leading-relaxed">
-            Turn your ingredients into delicious meals in minutes with AI-powered recipe suggestions
+          <p className="text-sm sm:text-lg text-primary-foreground/90 max-w-2xl mx-auto hidden sm:block">
+            Turn your ingredients into delicious meals
           </p>
         </div>
       </div>
 
-      <div className="max-w-4xl mx-auto px-4 py-6 sm:py-10 space-y-6 sm:space-y-8">
+      <div className="max-w-4xl mx-auto px-3 sm:px-4 py-4 sm:py-6 space-y-4 sm:space-y-6">
         {!recipe ? (
           <>
             <IngredientSelector
@@ -122,57 +122,62 @@ const Index = () => {
               onServingsChange={setServings}
             />
 
-            <Button
-              onClick={generateRecipe}
-              disabled={isGenerating || selectedIngredients.length < 2}
-              size="lg"
-              className="w-full h-14 text-lg font-semibold shadow-[var(--shadow-recipe)] hover:shadow-xl transition-all"
-            >
-              {isGenerating ? (
-                <>
-                  <RefreshCw className="mr-2 h-5 w-5 animate-spin" />
-                  Cooking Up Your Recipe...
-                </>
-              ) : (
-                <>
-                  <Sparkles className="mr-2 h-5 w-5" />
-                  Generate Recipe
-                </>
-              )}
-            </Button>
+            {/* Fixed bottom button for mobile */}
+            <div className="fixed bottom-0 left-0 right-0 p-3 sm:p-4 bg-background/95 backdrop-blur-sm border-t border-border shadow-lg sm:relative sm:p-0 sm:bg-transparent sm:border-0 sm:shadow-none z-20">
+              <Button
+                onClick={generateRecipe}
+                disabled={isGenerating || selectedIngredients.length < 2}
+                size="lg"
+                className="w-full h-14 sm:h-16 text-base sm:text-lg font-bold shadow-[var(--shadow-recipe)] hover:shadow-xl transition-all hover:scale-[1.02] active:scale-[0.98]"
+              >
+                {isGenerating ? (
+                  <>
+                    <RefreshCw className="mr-2 h-5 w-5 sm:h-6 sm:w-6 animate-spin" />
+                    <span>Generating...</span>
+                  </>
+                ) : (
+                  <>
+                    <Sparkles className="mr-2 h-5 w-5 sm:h-6 sm:w-6" />
+                    <span>Generate Recipe ({selectedIngredients.length} ingredients)</span>
+                  </>
+                )}
+              </Button>
+            </div>
           </>
         ) : (
           <>
             <RecipeCard recipe={recipe} imageUrl={recipeImage || undefined} />
 
-            <div className="flex flex-col sm:flex-row gap-3">
-              <Button
-                onClick={generateAnother}
-                variant="outline"
-                size="lg"
-                className="flex-1 h-12 text-base"
-              >
-                <RefreshCw className="mr-2 h-4 w-4" />
-                Try Another Recipe
-              </Button>
-              <Button
-                onClick={generateRecipe}
-                disabled={isGenerating}
-                size="lg"
-                className="flex-1 h-12 text-base"
-              >
-                {isGenerating ? (
-                  <>
-                    <RefreshCw className="mr-2 h-4 w-4 animate-spin" />
-                    Generating...
-                  </>
-                ) : (
-                  <>
-                    <Sparkles className="mr-2 h-4 w-4" />
-                    Generate New Recipe
-                  </>
-                )}
-              </Button>
+            <div className="fixed bottom-0 left-0 right-0 p-3 sm:p-4 bg-background/95 backdrop-blur-sm border-t border-border shadow-lg sm:relative sm:p-0 sm:bg-transparent sm:border-0 sm:shadow-none z-20">
+              <div className="flex flex-col sm:flex-row gap-2 sm:gap-3 max-w-4xl mx-auto">
+                <Button
+                  onClick={generateAnother}
+                  variant="outline"
+                  size="lg"
+                  className="flex-1 h-12 sm:h-14 text-sm sm:text-base font-semibold hover:scale-[1.02] active:scale-[0.98] transition-transform"
+                >
+                  <RefreshCw className="mr-2 h-4 w-4" />
+                  Different Ingredients
+                </Button>
+                <Button
+                  onClick={generateRecipe}
+                  disabled={isGenerating}
+                  size="lg"
+                  className="flex-1 h-12 sm:h-14 text-sm sm:text-base font-semibold hover:scale-[1.02] active:scale-[0.98] transition-transform"
+                >
+                  {isGenerating ? (
+                    <>
+                      <RefreshCw className="mr-2 h-4 w-4 animate-spin" />
+                      Generating...
+                    </>
+                  ) : (
+                    <>
+                      <Sparkles className="mr-2 h-4 w-4" />
+                      New Recipe
+                    </>
+                  )}
+                </Button>
+              </div>
             </div>
           </>
         )}

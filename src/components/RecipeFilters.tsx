@@ -32,20 +32,21 @@ export const RecipeFilters = ({
   };
 
   return (
-    <div className="space-y-6 p-4 bg-card rounded-lg border border-border animate-fade-in">
+    <div className="space-y-4 sm:space-y-6 p-3 sm:p-4 bg-card rounded-lg border border-border animate-fade-in">
       <div className="space-y-3">
-        <Label className="text-base font-semibold">Dietary Preferences</Label>
-        <div className="grid grid-cols-2 gap-3">
+        <Label className="text-sm sm:text-base font-semibold">Dietary Preferences</Label>
+        <div className="grid grid-cols-2 gap-2 sm:gap-3">
           {dietaryOptions.map((option) => (
-            <div key={option.id} className="flex items-center space-x-2">
+            <div key={option.id} className="flex items-center space-x-2 p-2 rounded-md hover:bg-muted/50 transition-colors">
               <Checkbox
                 id={option.id}
                 checked={dietary.includes(option.id)}
                 onCheckedChange={() => toggleDietary(option.id)}
+                className="h-5 w-5"
               />
               <Label
                 htmlFor={option.id}
-                className="text-sm font-normal cursor-pointer"
+                className="text-xs sm:text-sm font-normal cursor-pointer"
               >
                 {option.label}
               </Label>
@@ -56,11 +57,11 @@ export const RecipeFilters = ({
 
       <div className="space-y-3">
         <div className="flex items-center justify-between">
-          <Label className="text-base font-semibold flex items-center gap-2">
+          <Label className="text-sm sm:text-base font-semibold flex items-center gap-2">
             <Users className="h-4 w-4" />
             Servings
           </Label>
-          <span className="text-2xl font-bold text-primary">{servings}</span>
+          <span className="text-xl sm:text-2xl font-bold text-primary">{servings}</span>
         </div>
         <Slider
           value={[servings]}
@@ -71,7 +72,7 @@ export const RecipeFilters = ({
           className="w-full"
         />
         <div className="flex justify-between text-xs text-muted-foreground">
-          <span>1 person</span>
+          <span>1</span>
           <span>12 people</span>
         </div>
       </div>

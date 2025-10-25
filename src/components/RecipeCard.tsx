@@ -26,9 +26,9 @@ export const RecipeCard = ({ recipe, imageUrl }: RecipeCardProps) => {
   const [showTips, setShowTips] = useState(false);
 
   return (
-    <Card className="overflow-hidden shadow-[var(--shadow-recipe)] animate-scale-in">
+    <Card className="overflow-hidden shadow-[var(--shadow-recipe)] animate-scale-in mb-20 sm:mb-4">
       {imageUrl && (
-        <div className="w-full h-48 sm:h-64 overflow-hidden bg-muted">
+        <div className="w-full h-56 sm:h-64 overflow-hidden bg-muted">
           <img
             src={imageUrl}
             alt={recipe.title}
@@ -37,41 +37,41 @@ export const RecipeCard = ({ recipe, imageUrl }: RecipeCardProps) => {
         </div>
       )}
       
-      <CardHeader className="space-y-3 pb-4">
-        <div className="flex flex-wrap gap-2">
-          <Badge variant="secondary" className="text-sm">
+      <CardHeader className="space-y-2 sm:space-y-3 p-4 sm:pb-4">
+        <div className="flex flex-wrap gap-1.5 sm:gap-2">
+          <Badge variant="secondary" className="text-xs sm:text-sm py-1">
             <Clock className="h-3 w-3 mr-1" />
             {recipe.cookTime}
           </Badge>
-          <Badge variant="secondary" className="text-sm">
+          <Badge variant="secondary" className="text-xs sm:text-sm py-1">
             <ChefHat className="h-3 w-3 mr-1" />
             {recipe.difficulty}
           </Badge>
         </div>
         
-        <CardTitle className="text-2xl sm:text-3xl font-bold leading-tight">
+        <CardTitle className="text-xl sm:text-2xl md:text-3xl font-bold leading-tight">
           {recipe.title}
         </CardTitle>
         
-        <p className="text-base text-muted-foreground leading-relaxed">
+        <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
           {recipe.description}
         </p>
       </CardHeader>
 
-      <CardContent className="space-y-6">
-        <div className="space-y-3">
-          <h3 className="text-xl font-semibold flex items-center gap-2">
-            <ChefHat className="h-5 w-5 text-primary" />
+      <CardContent className="space-y-4 sm:space-y-6 p-4">
+        <div className="space-y-2 sm:space-y-3">
+          <h3 className="text-lg sm:text-xl font-semibold flex items-center gap-2">
+            <ChefHat className="h-4 w-4 sm:h-5 sm:w-5 text-primary" />
             Ingredients
           </h3>
-          <div className="grid gap-2 p-4 bg-muted/50 rounded-lg">
+          <div className="grid gap-1.5 sm:gap-2 p-3 sm:p-4 bg-muted/50 rounded-lg">
             {recipe.ingredients.map((ingredient, index) => (
               <div
                 key={index}
-                className="flex justify-between items-center text-base py-1"
+                className="flex justify-between items-center text-sm sm:text-base py-1 gap-2"
               >
                 <span className="font-medium">{ingredient.item}</span>
-                <span className="text-muted-foreground">{ingredient.amount}</span>
+                <span className="text-muted-foreground text-xs sm:text-sm whitespace-nowrap">{ingredient.amount}</span>
               </div>
             ))}
           </div>
@@ -79,14 +79,14 @@ export const RecipeCard = ({ recipe, imageUrl }: RecipeCardProps) => {
 
         <Separator />
 
-        <div className="space-y-3">
+        <div className="space-y-2 sm:space-y-3">
           <Button
             variant="ghost"
             onClick={() => setShowInstructions(!showInstructions)}
-            className="w-full justify-between text-xl font-semibold h-auto py-2 hover:bg-muted/50"
+            className="w-full justify-between text-lg sm:text-xl font-semibold h-auto py-2 hover:bg-muted/50 transition-colors"
           >
             <span className="flex items-center gap-2">
-              <ChefHat className="h-5 w-5 text-primary" />
+              <ChefHat className="h-4 w-4 sm:h-5 sm:w-5 text-primary" />
               Instructions
             </span>
             {showInstructions ? (
@@ -97,13 +97,13 @@ export const RecipeCard = ({ recipe, imageUrl }: RecipeCardProps) => {
           </Button>
 
           {showInstructions && (
-            <div className="space-y-4 animate-accordion-down">
+            <div className="space-y-3 sm:space-y-4 animate-accordion-down">
               {recipe.instructions.map((instruction) => (
-                <div key={instruction.step} className="flex gap-4">
-                  <div className="flex-shrink-0 w-8 h-8 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-bold text-sm">
+                <div key={instruction.step} className="flex gap-3 sm:gap-4">
+                  <div className="flex-shrink-0 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-bold text-xs sm:text-sm">
                     {instruction.step}
                   </div>
-                  <p className="text-base leading-relaxed pt-1">{instruction.text}</p>
+                  <p className="text-sm sm:text-base leading-relaxed pt-0.5 sm:pt-1">{instruction.text}</p>
                 </div>
               ))}
             </div>
@@ -113,14 +113,14 @@ export const RecipeCard = ({ recipe, imageUrl }: RecipeCardProps) => {
         {recipe.tips && recipe.tips.length > 0 && (
           <>
             <Separator />
-            <div className="space-y-3">
+            <div className="space-y-2 sm:space-y-3">
               <Button
                 variant="ghost"
                 onClick={() => setShowTips(!showTips)}
-                className="w-full justify-between text-xl font-semibold h-auto py-2 hover:bg-muted/50"
+                className="w-full justify-between text-lg sm:text-xl font-semibold h-auto py-2 hover:bg-muted/50 transition-colors"
               >
                 <span className="flex items-center gap-2">
-                  <Lightbulb className="h-5 w-5 text-accent" />
+                  <Lightbulb className="h-4 w-4 sm:h-5 sm:w-5 text-accent" />
                   Cooking Tips
                 </span>
                 {showTips ? (
@@ -135,10 +135,10 @@ export const RecipeCard = ({ recipe, imageUrl }: RecipeCardProps) => {
                   {recipe.tips.map((tip, index) => (
                     <div
                       key={index}
-                      className="flex gap-3 p-3 bg-accent/10 rounded-lg border border-accent/20"
+                      className="flex gap-2 sm:gap-3 p-2.5 sm:p-3 bg-accent/10 rounded-lg border border-accent/20"
                     >
-                      <Lightbulb className="h-4 w-4 text-accent flex-shrink-0 mt-1" />
-                      <p className="text-sm leading-relaxed">{tip}</p>
+                      <Lightbulb className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-accent flex-shrink-0 mt-0.5 sm:mt-1" />
+                      <p className="text-xs sm:text-sm leading-relaxed">{tip}</p>
                     </div>
                   ))}
                 </div>
